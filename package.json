@@ -1,0 +1,121 @@
+{
+  "name": "last-commit-highlighter",
+  "displayName": "Last Commit Highlighter",
+  "description": "Highlights lines that were changed in the last git commit with colored gutter decorations. Unlike GitLens which shows uncommitted changes, this extension highlights what was changed in your most recent commit.",
+  "version": "1.0.0",
+  "publisher": "qobulovasror",
+  "author": {
+    "name": "Qobulov Asror"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1a202c",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qobulovasror/last-commit-highlighter"
+  },
+  "bugs": {
+    "url": "https://github.com/qobulovasror/last-commit-highlighter/issues"
+  },
+  "homepage": "https://github.com/qobulovasror/last-commit-highlighter#readme",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers",
+    "Visualization"
+  ],
+  "keywords": [
+    "git",
+    "commit",
+    "highlight",
+    "gutter",
+    "diff",
+    "last commit",
+    "decorations",
+    "source control"
+  ],
+  "activationEvents": [
+    "workspaceContains:.git"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "last-commit-highlighter.toggle",
+        "title": "Last Commit Highlighter: Toggle Highlighting"
+      },
+      {
+        "command": "last-commit-highlighter.refresh",
+        "title": "Last Commit Highlighter: Refresh"
+      }
+    ],
+    "configuration": {
+      "title": "Last Commit Highlighter",
+      "properties": {
+        "lastCommitHighlighter.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable the last commit highlighter"
+        },
+        "lastCommitHighlighter.addedLineColor": {
+          "type": "string",
+          "default": "rgba(40, 167, 69, 0.4)",
+          "description": "Background color for added lines in the last commit"
+        },
+        "lastCommitHighlighter.modifiedLineColor": {
+          "type": "string",
+          "default": "rgba(255, 193, 7, 0.4)",
+          "description": "Background color for modified lines in the last commit"
+        },
+        "lastCommitHighlighter.deletedLineColor": {
+          "type": "string",
+          "default": "rgba(220, 53, 69, 0.6)",
+          "description": "Gutter color indicator for deleted lines in the last commit"
+        },
+        "lastCommitHighlighter.gutterIconColorAdded": {
+          "type": "string",
+          "default": "#28a745",
+          "description": "Gutter icon color for added lines"
+        },
+        "lastCommitHighlighter.gutterIconColorModified": {
+          "type": "string",
+          "default": "#ffc107",
+          "description": "Gutter icon color for modified lines"
+        },
+        "lastCommitHighlighter.gutterIconColorDeleted": {
+          "type": "string",
+          "default": "#dc3545",
+          "description": "Gutter icon color for deleted lines"
+        },
+        "lastCommitHighlighter.showInOverviewRuler": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show indicators in the overview ruler (scrollbar)"
+        },
+        "lastCommitHighlighter.debounceDelay": {
+          "type": "number",
+          "default": 300,
+          "description": "Debounce delay in milliseconds for document change events"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "eslint": "^9.39.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
